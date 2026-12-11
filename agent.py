@@ -10,7 +10,7 @@ from typing import List
 
 load_dotenv()
 
-llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.4, max_tokens=800)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.4, max_tokens=1000, reasoning_effort="low")
 # llm = init_chat_model(model="openai/gpt-oss-20b", model_provider="groq")
 parser = StrOutputParser()
 
@@ -54,7 +54,7 @@ Structure the report as:
 - Sources (list all URLs found in the research)
 
 Be detailed, factual and professional.
--Max 1500 words.
+-Max 900 words.
 -this is the written report: {report} and Feedback on written report: {feedback}, if report or feedback==None ignore it and write report, else make the improvements which can be made, without voilating upper instructions.""")
 ])
 
