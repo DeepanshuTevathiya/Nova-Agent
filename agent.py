@@ -15,7 +15,7 @@ llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.4, max_tokens=1000, rea
 writer_llm = ChatGroq(
     model="openai/gpt-oss-20b",
     temperature=0.4,
-    max_tokens=1024,
+    max_tokens=2500,
     reasoning_effort="low",
     groq_api_key=os.getenv("GROQ_API_KEY_2") or os.getenv("GROQ_API_KEY"),
 )
