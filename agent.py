@@ -7,10 +7,18 @@ from langchain_core.output_parsers import StrOutputParser
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from typing import List
+import os
 
 load_dotenv()
 
 llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.4, max_tokens=1000, reasoning_effort="low")
+writer_llm = ChatGroq(
+    model="openai/gpt-oss-20b",
+    temperature=0.4,
+    max_tokens=1024,
+    reasoning_effort="low",
+    groq_api_key=os.getenv("GROQ_API_KEY_2") or os.getenv("GROQ_API_KEY"),
+)
 # llm = init_chat_model(model="openai/gpt-oss-20b", model_provider="groq")
 parser = StrOutputParser()
 
@@ -58,7 +66,7 @@ Be detailed, factual and professional.
 -this is the written report: {report} and Feedback on written report: {feedback}, if report or feedback==None ignore it and write report, else make the improvements which can be made, without voilating upper instructions.""")
 ])
 
-writer_chain = writer_prompt | llm | parser
+writer_chain = writer_prompt | writer_llm | parser
 
 
 critic_prompt = ChatPromptTemplate.from_messages([
